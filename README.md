@@ -39,7 +39,8 @@
 
 | 版本 | 状态 | 发布日期 | 核心迭代内容 |
 | :--- | :--- | :--- | :--- |
-| **`v0.1.0-beta`** | **当前测试版** | 2026-12-18 | 独立拆分 Step Code 插件端：`step.plugin.json` + `SKILL.md` + `win-cua-server --mcp` 7 工具 `stdio` MCP 服务 + 适配 Step Code 右侧 `浏览器 (Ctrl+T)` 面板的浅色实时 Web 控制台 + 便携 ZIP 打包脚本 |
+| **`v0.1.1-beta`** | **当前测试版** | 2026-12-18 | 右侧网页控制台新增 **`CUA 设置`** 面板（持久化至 `%APPDATA%\WinCUA\server_settings.json`），默认开启**采屏后自动释放桌面黄色边框**，支持实时调整分辨率、JPEG 质量、100px 网格、端侧 ONNX 开关与刷新频率 |
+| `v0.1.0-beta` | 测试版 | 2026-12-18 | 独立拆分 Step Code 插件端：`step.plugin.json` + `SKILL.md` + `win-cua-server --mcp` 7 工具 `stdio` MCP 服务 + 适配 Step Code 右侧 `浏览器 (Ctrl+T)` 面板的浅色实时 Web 控制台 + 便携 ZIP 打包脚本 |
 | `engine-0.4.x` *(上游 OpenCUA)* | 实验底座 | 2026-12-18 | 嫁接 Freefall 三大架构精华（逐行流式 DSL、`stale_target` 执行前复核、离线仿真测试套件），并修复 XML `<tool_call>` 提前终止交付 Bug |
 | `engine-0.3.x` *(上游 OpenCUA)* | 实验底座 | 2026-12-17 | 接入端侧 ONNX 视觉管线（OmniParser v2 `icon_detect` + 官方 PP-OCRv5 Mobile + `8×4` 脏块视频级缓存）与 100px 坐标网格 |
 | `engine-0.2.x` *(上游 OpenCUA)* | 实验底座 | 2026-12-17 | 统一 ReAct 调度、Drive 模式键鼠底层加固（剪贴板安全粘贴中文 + 焦点稳定延迟）与 `Esc × 2` 全局安全急停钩子 |
