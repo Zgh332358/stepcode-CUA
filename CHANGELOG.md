@@ -1,0 +1,26 @@
+# 更新日志（Changelog）
+
+> **注意**：`stepcode-CUA` 当前处于 **早期测试阶段（Beta / Experimental）**，接口、工具名与控制台 UI 可能会在后续版本中发生破坏性调整。
+
+---
+
+## `v0.1.0-beta` (2026-12-18) — 首个 Step Code 插件端测试版
+
+### 新增功能
+- **Step Code 声明式插件封装**
+  - 新增 `step.plugin.json` 插件清单（ID: `opencua-windows`，声明 `skills` 与 `mcpServers.opencua`）。
+  - 新增 `skills/opencua-windows/SKILL.md` 技能提示词，指导 Step Code 内置模型按「直达启动 → 100px 网格采屏 → 批量动作 → 1:1 局部放大 OCR → 释放采屏」的闭环执行任务。
+  - 新增 `scripts/pack_zip.py` 便携 ZIP 打包与校验脚本（强制 POSIX `/` 路径、禁止 ZIP64、自动重开做 CRC 校验）。
+- **单进程双通道 MCP + 右侧 Web 控制台后端（`win-cua-server --mcp`）**
+  - 新增标准 MCP JSON-RPC 2.0 `stdio` 服务端，暴露 7 个工具：`cua_console_info`、`cua_list_windows`、`cua_set_mode`、`cua_observe`、`cua_inspect_region`、`cua_act`、`cua_release_capture`。
+  - 同一进程内自动启动 `127.0.0.1:18765` 本地 HTTP 服务（端口占用时自动在 `18765..18780` 顺延），提供纯离线、零 CDN 依赖的浅色极简 CUA 控制台，适配 Step Code 右侧 `浏览器 (Ctrl+T)` 面板。
+  - 支持 Step Code MCP 与右侧 Web 控制台实时状态共享：采屏画面自动同步、模式（`演练 / 后台 / 接管`）双向同步、MCP 调用事件流实时刷新、一键释放采屏边框与解除 `Esc × 2` 急停。
+
+### 底层引擎继承（来自上游 `OpenCUA`）
+- **端侧多模态视觉**：支持 OmniParser v2 `icon_detect` + PP-OCRv5 Mobile ONNX 融合识别与 `8×4` 脏块视频级缓存（无本地权重时自动降级 Windows WinRT OCR）。
+- **键鼠与安全防线**：支持剪贴板安全粘贴中文（绕过输入法乱码）、UIA 控件直达、`Esc × 2` 全局低级键盘钩子急停。
+
+### 已知问题（Beta）
+- 首次连接控制台前，需先在 Step Code 中触发一次 `opencua` MCP 启动（或手动运行 `win-cua-server.exe`）。
+- 未将 `win-cua-server.exe` 加入 `PATH` 时，需手动修改 `step.plugin.json` 中的 `command` 为本地绝对路径。
+- 复杂动态网页（如无限瀑布流或自绘 Canvas）下仍可能出现坐标微偏，建议结合 `cua_inspect_region` 局部放大复核。
