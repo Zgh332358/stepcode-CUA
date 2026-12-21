@@ -4,6 +4,17 @@
 
 ---
 
+## `v0.3.0-beta` (2026-12-21) — 外置任务清单与持久化笔记 (`cua_notebook`) + 右侧进度看板
+
+### 新增功能
+- **第 8 个 MCP 工具 `cua_notebook`**（复用 `win-cua-core` 共享 `TaskNotebook`，持久化至 `%APPDATA%\WinCUA\plugin_notebook.json`）：
+  - 支持 `reset`、`set_plan`、`check`、`add_note`、`get` 五项操作；
+  - 在多页/多帖子长任务中，把标题、作者、数据、链接等关键事实落盘保存，即使 Step Code 触发上下文 Compaction 也能通过 `cua_notebook(action="get")` 100% 无损恢复，彻底解决长程失忆与目标漂移。
+- **右侧控制台新增「进度与笔记」标签页**：实时展示任务目标、清单完成进度条、勾选列表与无损笔记流，支持一键复制笔记或清空。
+- **更新 `SKILL.md`**：指导 Step Code 在长任务开局建清单、离页前记笔记、收尾前统一读回汇总。
+
+---
+
 ## `v0.2.0-beta` (2026-12-21) — P0 架构三件套：原子化 `cua_act` 返图、红白十字准星回显与跨模型兼容
 
 ### 新增与优化
