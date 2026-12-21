@@ -4,6 +4,13 @@
 
 ---
 
+## `v0.3.1-beta` (2026-12-21) — Win32 强置顶激活、`focus_window` 原子动作与微信防盲扫加固
+
+- 后端升级 Win32 强置顶与 `GetForegroundWindow()` 真前台校验，彻底解决后台 MCP 进程拉不起微信 4.0（被 Step Code 遮挡）并谎报 `OK` 导致反复 `inspect_region` 盲扫的问题；支持最大面积选主窗、最小化恢复与托盘快捷方式唤醒。
+- `cua_act` 新增 `focus_window` 动作，支持把 `focus_window → click/press → paste` 绑在同一原子批次内执行；`SKILL.md` 新增微信 `Ctrl+F` 搜人与「连续 `cua_inspect_region` 不超 2 次」防盲扫约束。
+
+---
+
 ## `v0.3.0-beta` (2026-12-21) — 外置任务清单与持久化笔记 (`cua_notebook`) + 右侧进度看板
 
 ### 新增功能
